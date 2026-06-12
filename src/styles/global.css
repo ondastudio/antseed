@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* Web fonts (self-hosted via Fontsource) */
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/inter-tight";
+
+/* ──────────────────────────────────────────────────────────────────────────
+   AntSeed Design Tokens
+   Extracted from Figma: "Antseed / Home_V2.1"
+   Tailwind v4 CSS-first theme. Every token below becomes a utility, e.g.
+   --color-accent → bg-accent / text-accent / border-accent.
+   ────────────────────────────────────────────────────────────────────────── */
+@theme {
+  /* Brand & surface colors */
+  --color-ink: #0c0d0b; /* near-black — page bg + primary text */
+  --color-paper: #ffffff; /* white cards */
+  --color-accent: #1fd87a; /* AntSeed green */
+  --color-sage: #c7ccbc; /* muted button surface */
+  --color-mist: #e7e7e2; /* light nav surface */
+
+  /* Muted text on light surfaces (derived from ink) */
+  --color-muted: #5a5c57;
+
+  /* Elevated dark surface ON the ink page — code blocks, alert banners,
+     model tags, segmented-control chips. The recurring "inset on dark". */
+  --color-moss: #3b4036;
+  /* Hairline / border on moss (dark) surfaces — badge & inline-code borders */
+  --color-stone: #6d7368;
+  /* Light inset surface — code / example blocks on light context */
+  --color-fog: #dadad5;
+  /* Secondary accent — note / caveat callouts (the one purple in the system) */
+  --color-lilac: #b999ff;
+
+  /* Type families. "Google Sans Flex" is loaded from Google Fonts in Layout.astro;
+     the remaining names are self-hosted via Fontsource. */
+  --font-display: "Google Sans Flex", "Inter Tight Variable", system-ui, sans-serif;
+  --font-sans: "Google Sans Flex", "Inter Tight Variable", system-ui, sans-serif;
+  --font-label: "Space Grotesk Variable", "Space Grotesk", monospace;
+  --font-marquee: "Inter Tight Variable", system-ui, sans-serif;
+
+  /* Type scale (measured from Figma). Headings are numeric (h1/h2/h3);
+     text roles use a t-shirt scale (xl 20 / l 18 / md 16) plus label. */
+  --text-h1: 64px; /* hero + section titles */
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -1.28px;
+
+  --text-h2: 48px; /* section headings — "AntStation", "Connect the tools…" */
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.96px;
+
+  --text-h3: 28px; /* card headings — "Anonymous access" */
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.56px;
+
+  --text-h4: 24px; /* step / subsection titles — "Install Claude Code" (no tracking) */
+  --text-h4--line-height: 1.4;
+
+  --text-xlg: 20px; /* highlighted subhead (hero) */
+  --text-xlg--line-height: 1.45;
+
+  --text-lg: 18px; /* default body copy (also used Medium for callout titles) */
+  --text-lg--line-height: 1.45;
+
+  --text-md: 16px; /* UI text — buttons, nav, links, captions */
+  --text-md--line-height: 1.5;
+
+  --text-label: 14px; /* uppercase eyebrow label — always regular weight, 0 tracking */
+  --text-label--line-height: 1.4;
+
+  /* Radii */
+  --radius-card: 8px;
+  --radius-pill: 999px;
+
+  /* Signature 1px grid gap used between nav items / button rows */
+  --spacing-hairline: 1px;
+
+  /* Marquee scroll (used by ModelMarquee) */
+  --animate-marquee: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Page defaults */
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+  }
+}

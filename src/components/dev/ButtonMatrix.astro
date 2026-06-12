@@ -1,0 +1,94 @@
+---
+// Showcase-only helper: renders a button variant × size matrix across BOTH
+// surfaces (light + dark) so light-fill (paper) and dark-fill (ink) buttons are
+// always legible. Lives under components/dev/ — not part of the library.
+import { Button } from "../ui/Button";
+import { IconButton } from "../ui/IconButton";
+
+interface Props {
+  /** plain = no icon · icon = trailing arrow · block = full-width + icon · iconOnly = square IconButton */
+  mode?: "plain" | "icon" | "block" | "iconOnly";
+}
+const { mode = "plain" } = Astro.props;
+
+// Only sm (40px, the workhorse) and lg (64px, hero CTAs) are used — md was dropped.
+// IconButton is even narrower: only sm exists today.
+const isIconOnly = mode === "iconOnly";
+const sizes = isIconOnly ? (["sm"] as const) : (["sm", "lg"] as const);
+// IconButton: per surface, the filled affordance + the ghost square.
+// Light: ink (filled) + ghost (square). Dark: paper (filled, inverted) + ghostPaper (square).
+const iconOnlyKeys: Record<string, string[]> = {
+  "On light": ["ink", "ghost"],
+  "On dark": ["paper", "ghostPaper"],
+};
+const ghostKeys = ["ghost", "ghostPaper"];
+
+const surfaces = [
+  {
+    name: "On light",
+    bg: "bg-paper",
+    container: "bg-mist",
+    label: "text-muted",
+    caption: "text-muted",
+    variants: [
+      { key: "ink", label: "Ink" },
+      { key: "sage", label: "Sage" },
+      { key: "outline", label: "Outline" },
+      { key: "ghost", label: "Ghost" },
+    ],
+  },
+  {
+    name: "On dark",
+    bg: "bg-ink",
+    container: "bg-white/10",
+    label: "text-white/50",
+    caption: "text-white/40",
+    variants: [
+      { key: "paper", label: "Paper" },
+      { key: "sage", label: "Sage" },
+      { key: "outlineSage", label: "Outline" },
+      { key: "ghostPaper", label: "Ghost" },
+    ],
+  },
+] as const;
+
+const rowClass =
+  mode === "block" ? "grid grid-cols-1 items-end gap-5 sm:grid-cols-2" : "flex flex-wrap items-end gap-6";
+const iconName = mode === "plain" ? undefined : "arrow_forward";
+---
+
+<div class="grid gap-6 lg:grid-cols-2">
+  {
+    surfaces.map((s) => (
+      <div class={`flex flex-col gap-px overflow-hidden rounded-card ${s.container}`}>
+        <div class={`${s.bg} px-8 pt-6`}>
+          <span class={`font-label text-[12px] uppercase tracking-wide ${s.label}`}>{s.name}</span>
+        </div>
+        {(isIconOnly ? s.variants.filter((v) => iconOnlyKeys[s.name].includes(v.key)) : s.variants).map((v) => (
+          <div class={`${rowClass} ${s.bg} px-8 py-6`}>
+            {sizes.map((size) => (
+              <div class="flex flex-col items-start gap-1.5">
+                {mode === "iconOnly" ? (
+                  <IconButton
+                    variant={v.key as "ink" | "paper" | "ghost" | "ghostPaper"}
+                    icon={ghostKeys.includes(v.key) ? "content_copy" : "arrow_forward"}
+                    label={v.label}
+                  />
+                ) : (
+                  <Button variant={v.key} size={size} block={mode === "block"} iconRight={iconName}>
+                    {v.label}
+                  </Button>
+                )}
+                <span class={`font-label text-[11px] uppercase tracking-wide ${s.caption}`}>
+                  {isIconOnly
+                    ? `${v.label.toLowerCase()} · ${ghostKeys.includes(v.key) ? "1:1" : "72×40"}`
+                    : `${v.label.toLowerCase()} · ${size}`}
+                </span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    ))
+  }
+</div>

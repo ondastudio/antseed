@@ -1,0 +1,17 @@
+---
+// Showcase-only helper: prints a type token's size (px + rem) and line-height.
+// Not part of the component library — lives under components/dev/.
+interface Props {
+  name: string;
+  px: number;
+  rem: string;
+  lh: string;
+}
+const { name, px, rem, lh } = Astro.props;
+---
+
+<div class="shrink-0 text-right leading-snug">
+  <div class="font-label text-label uppercase tracking-wide text-ink">{name}</div>
+  <div class="font-label text-[12px] tracking-wide text-muted">{px}px · {rem}</div>
+  <div class="font-label text-[12px] tracking-wide text-muted">lh {lh}</div>
+</div>

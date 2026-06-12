@@ -1,0 +1,416 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SegmentedControl } from "../components/ui/SegmentedControl";
+import { Eyebrow } from "../components/ui/Eyebrow";
+import { Heading } from "../components/ui/Heading";
+import { Icon } from "../components/ui/Icon";
+import { Code } from "../components/ui/Code";
+import { Logo } from "../components/ui/Logo";
+import { ModelMarquee } from "../components/ui/ModelMarquee";
+import { Accordion } from "../components/ui/Accordion";
+import { NavBar } from "../components/layout/NavBar";
+import { Footer } from "../components/layout/Footer";
+import TypeSpec from "../components/dev/TypeSpec.astro";
+import ButtonMatrix from "../components/dev/ButtonMatrix.astro";
+
+const navLinks = [
+  { label: "Pricing", href: "#" },
+  { label: "Integrations", href: "#" },
+  { label: "Providers", href: "#" },
+  { label: "Docs", href: "#" },
+  { label: "$ANTS", href: "#" },
+  { label: "$DIEM", href: "#" },
+  { label: "Blog", href: "#" },
+];
+const socials = [
+  { label: "GitHub", href: "#", brand: "github" as const },
+  { label: "X", href: "#", brand: "x" as const },
+  { label: "Telegram", href: "#", brand: "telegram" as const },
+];
+const faqs = [
+  {
+    question: "How is this different from OpenRouter?",
+    answer:
+      "OpenRouter is a centralized aggregator. AntSeed removes the aggregator from routing — requests go peer-to-peer and payments settle on-chain directly to the provider's wallet.",
+  },
+  {
+    question: "Is AntSeed built for agents specifically?",
+    answer:
+      "AntSeed exposes OpenAI- and Anthropic-compatible APIs at localhost, so any tool, framework, or autonomous agent can route through the open provider market.",
+  },
+];
+const footerLinks = [
+  { label: "Docs", href: "#" },
+  { label: "Light Paper", href: "#" },
+  { label: "Blog", href: "#" },
+  { label: "vs OpenRouter", href: "#" },
+  { label: "Terms", href: "#" },
+];
+
+// Ordered by relative luminance (light → dark) so the row reads like a gradient;
+// the two saturated brand pops (accent, lilac) sit together mid-ramp.
+const swatches = [
+  { name: "paper", value: "#ffffff", className: "bg-paper" },
+  { name: "mist", value: "#e7e7e2", className: "bg-mist" },
+  { name: "fog", value: "#dadad5", className: "bg-fog" },
+  { name: "sage", value: "#c7ccbc", className: "bg-sage" },
+  { name: "accent", value: "#1fd87a", className: "bg-accent" },
+  { name: "lilac", value: "#b999ff", className: "bg-lilac" },
+  { name: "stone", value: "#6d7368", className: "bg-stone" },
+  { name: "muted", value: "#5a5c57", className: "bg-muted" },
+  { name: "moss", value: "#3b4036", className: "bg-moss border border-white/15" },
+  { name: "ink", value: "#0c0d0b", className: "bg-ink border border-white/15" },
+];
+---
+
+<Layout title="AntSeed · Design System">
+  <main class="min-h-screen bg-ink px-10 py-20 text-paper">
+    <div class="mx-auto flex max-w-5xl flex-col gap-20">
+      <!-- Header -->
+      <header class="flex flex-col gap-4">
+        <Eyebrow className="text-paper">Design System</Eyebrow>
+        <Heading level="h1" className="text-paper">Component library</Heading>
+        <p class="max-w-xl text-xlg text-white/60">
+          Primitives extracted from the AntSeed Figma file. Built with Astro, React and Tailwind v4.
+        </p>
+      </header>
+
+      <!-- Colors -->
+      <section class="flex flex-col gap-6">
+        <Heading as="h2" level="h3" className="text-paper">Colors</Heading>
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
+          {
+            swatches.map((s) => (
+              <button
+                type="button"
+                class="swatch group flex cursor-pointer flex-col gap-2 text-left"
+                data-hex={s.value}
+                title={`Copy ${s.value}`}
+              >
+                <div
+                  class={`h-20 rounded-card transition-transform duration-150 group-hover:scale-[1.03] group-active:scale-95 ${s.className}`}
+                />
+                <div class="flex flex-col">
+                  <span class="text-[14px] text-paper">{s.name}</span>
+                  <span class="swatch-hex font-label text-[12px] uppercase tracking-wide text-white/40 transition-colors">
+                    {s.value}
+                  </span>
+                </div>
+              </button>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Typography -->
+      <section class="flex flex-col gap-6">
+        <Heading as="h2" level="h3" className="text-paper">Typography</Heading>
+        <!-- Type scale — largest to smallest -->
+        <div class="flex flex-col divide-y divide-mist rounded-card bg-paper px-10 text-ink">
+          <div class="flex items-baseline justify-between gap-6 py-6">
+            <Heading level="h1">The open market for AI inference.</Heading>
+            <TypeSpec name="h1" px={64} rem="4rem" lh="1.1" />
+          </div>
+          <div class="flex items-baseline justify-between gap-6 py-6">
+            <Heading level="h2">Connect the tools you already use.</Heading>
+            <TypeSpec name="h2" px={48} rem="3rem" lh="1.05" />
+          </div>
+          <div class="flex items-baseline justify-between gap-6 py-6">
+            <Heading level="h3">Anonymous access</Heading>
+            <TypeSpec name="h3" px={28} rem="1.75rem" lh="1.15" />
+          </div>
+          <div class="flex items-baseline justify-between gap-6 py-6">
+            <Heading level="h4">Install Claude Code</Heading>
+            <TypeSpec name="h4" px={24} rem="1.5rem" lh="1.4" />
+          </div>
+          <div class="flex items-baseline justify-between gap-6 py-6">
+            <p class="text-xlg">Permissionless peer-to-peer. Onchain payments.</p>
+            <TypeSpec name="xlg" px={20} rem="1.25rem" lh="1.45" />
+          </div>
+          <div class="flex items-baseline justify-between gap-6 py-6">
+            <p class="text-lg text-muted">Sort providers by what you need — then chat without a central account.</p>
+            <TypeSpec name="lg" px={18} rem="1.125rem" lh="1.45" />
+          </div>
+          <div class="flex items-baseline justify-between gap-6 py-6">
+            <p class="text-lg font-medium">"invalid x-api-key" or 401 from the SDK</p>
+            <TypeSpec name="lg · medium" px={18} rem="1.125rem" lh="1.45" />
+          </div>
+          <div class="flex items-baseline justify-between gap-6 py-6">
+            <p class="text-md">Explore integrations</p>
+            <TypeSpec name="md" px={16} rem="1rem" lh="1.5" />
+          </div>
+          <div class="flex items-center justify-between gap-6 py-6">
+            <Eyebrow>Network live</Eyebrow>
+            <TypeSpec name="label" px={14} rem="0.875rem" lh="1.4" />
+          </div>
+        </div>
+
+        <!-- Inline code — not a type token: an inline element sized one step DOWN
+             from its paragraph, always bordered (color follows the surface). -->
+        <div class="flex flex-col gap-5 rounded-card bg-paper px-10 py-8">
+          <span class="font-label text-[12px] uppercase tracking-wide text-muted">Inline code</span>
+          <p class="text-md text-ink">
+            Run <Code size="md">antseed claude</Code> to start —
+            <span class="text-muted">matches MD text → 16px, sage border.</span>
+          </p>
+          <p class="text-lg text-ink">
+            Point <Code size="lg">ANTHROPIC_BASE_URL</Code> at the proxy —
+            <span class="text-muted">matches LG text → 18px, sage border.</span>
+          </p>
+          <div class="rounded-card bg-moss px-6 py-5">
+            <p class="text-md text-paper">
+              On a dark surface: hit <Code size="md" tone="dark">http://localhost:8377</Code> directly —
+              <span class="text-white/50">stone border.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Buttons -->
+      <section class="flex flex-col gap-6">
+        <Heading as="h2" level="h3" className="text-paper">Buttons</Heading>
+        <!-- Variants — surface-aware: ink leads on light, paper leads on dark; equal counterparts -->
+        <p class="max-w-2xl text-md text-white/60">
+          Buttons are made for a surface. ink ↔ paper, outline ↔ outline, ghost ↔ ghost are light/dark counterparts —
+          shown on the surface they belong to so none ever blends away.
+        </p>
+        <ButtonMatrix mode="plain" />
+
+        <!-- Trailing icon -->
+        <div class="flex flex-col gap-1 pt-2">
+          <span class="font-label text-[12px] uppercase tracking-wide text-white/50">Trailing icon</span>
+          <p class="max-w-2xl text-md text-white/60">
+            Almost every button carries a trailing icon — it combines with any variant, at every size. The icon varies
+            per CTA (arrow_forward shown).
+          </p>
+        </div>
+        <ButtonMatrix mode="icon" />
+
+        <!-- Block -->
+        <div class="flex flex-col gap-1 pt-2">
+          <span class="font-label text-[12px] uppercase tracking-wide text-white/50">Block</span>
+          <p class="max-w-2xl text-md text-white/60">
+            A button that fills its track — flex-1 + justify-between (label left, icon right), laid out in 1px-gap pairs.
+          </p>
+        </div>
+        <ButtonMatrix mode="block" />
+
+        <!-- Block exception — the copyable field (outline · block · sm with an embedded copy button) -->
+        <div class="flex flex-col gap-1 pt-2">
+          <span class="font-label text-[12px] uppercase tracking-wide text-white/50">Exception — copyable field</span>
+          <p class="max-w-2xl text-md text-white/60">
+            One real outline block (sm) isn't a CTA: the <strong class="font-medium text-white/80">localhost:8377</strong> field.
+            Label left, an embedded 32px copy button right — so the right padding tightens to <code class="font-label">pr-1</code>
+            (vs the usual track padding) to seat the button.
+          </p>
+        </div>
+        <div class="rounded-card bg-paper p-10">
+          <div
+            class="flex h-10 w-full max-w-sm items-center justify-between rounded-card border border-ink pl-6 pr-1 text-ink"
+          >
+            <span class="text-md leading-none">localhost:8377</span>
+            <button
+              type="button"
+              aria-label="Copy localhost address"
+              class="flex size-8 items-center justify-center rounded bg-ink text-paper transition-colors hover:bg-ink/90"
+            >
+              <Icon name="content_copy" size={20} />
+            </button>
+          </div>
+        </div>
+
+        <!-- IconButton -->
+        <div class="flex flex-col gap-1 pt-2">
+          <span class="font-label text-[12px] uppercase tracking-wide text-white/50">IconButton</span>
+          <p class="max-w-2xl text-md text-white/60">
+            Icon-only, in two shapes — each a light/dark counterpart pair (ink ↔ paper logic).
+            <strong class="font-medium text-white/80">Filled affordance</strong> — 72×40 rectangle: ink on light ↔ paper on dark
+            (color inversion). <strong class="font-medium text-white/80">Ghost</strong> — 1:1 square, no fill: ink icon on light ↔
+            paper icon on dark.
+          </p>
+        </div>
+        <ButtonMatrix mode="iconOnly" />
+      </section>
+
+      <!-- Segmented control (filter tabs) -->
+      <section class="flex flex-col gap-6">
+        <Heading as="h2" level="h3" className="text-paper">Segmented control</Heading>
+        <div class="rounded-card bg-ink p-10 ring-1 ring-white/10">
+          <SegmentedControl
+            items={[
+              { value: "coding", label: "Coding agents", icon: "smart_toy", count: 4 },
+              { value: "autonomous", label: "Autonomous agents", icon: "graph_5", count: 2 },
+              { value: "frameworks", label: "Frameworks", icon: "dashboard", count: 3 },
+              { value: "raw", label: "Raw HTTP", icon: "terminal", count: 1 },
+            ]}
+          />
+        </div>
+      </section>
+
+      <!-- Icons -->
+      <section class="flex flex-col gap-6">
+        <Heading as="h2" level="h3" className="text-paper">Icons</Heading>
+        <p class="max-w-2xl text-md text-white/60">
+          Material Symbols (Outlined). Three sizes, chosen by context: <strong class="font-medium text-white/80">24</strong> base ·
+          <strong class="font-medium text-white/80">40</strong> headers · <strong class="font-medium text-white/80">48</strong> large feature.
+          Inventory below at 24, alphabetical.
+        </p>
+
+        <!-- Full inventory — alphabetical, at the 24px base size -->
+        <div class="grid grid-cols-3 gap-x-6 gap-y-8 rounded-card bg-paper p-10 text-ink sm:grid-cols-4 md:grid-cols-6">
+          {
+            [
+              "account_balance_wallet",
+              "account_circle_off",
+              "add_2",
+              "add_to_queue",
+              "arrow_back",
+              "arrow_downward",
+              "arrow_forward",
+              "arrow_outward",
+              "assistant_on_hub",
+              "attach_money",
+              "automation",
+              "backlight_high",
+              "check_circle",
+              "close",
+              "cloud",
+              "code_xml",
+              "confirmation_number",
+              "content_copy",
+              "credit_card",
+              "dangerous",
+              "dashboard",
+              "diamond_shine",
+              "discover_tune",
+              "download",
+              "emoji_food_beverage",
+              "emoji_nature",
+              "encrypted",
+              "finance",
+              "frame_person",
+              "graph_5",
+              "history_2",
+              "keyboard_alt",
+              "lightbulb",
+              "lock",
+              "mediation",
+              "network_ping",
+              "psychiatry",
+              "search",
+              "settings",
+              "smart_toy",
+              "stacks",
+              "terminal",
+              "undereye",
+            ].map((name) => (
+              <div class="flex flex-col items-center gap-2 text-center">
+                <Icon name={name} size={24} />
+                <span class="font-label text-[11px] uppercase tracking-wide text-muted">{name}</span>
+              </div>
+            ))
+          }
+        </div>
+
+        <!-- Size scale — three tiers, each mapped to WHERE it's used -->
+        <div class="flex flex-col gap-1 pt-2">
+          <span class="font-label text-[12px] uppercase tracking-wide text-white/50">Sizes — pick by context</span>
+          <p class="max-w-2xl text-md text-white/60">
+            Size is set by where the icon sits, not by taste. <Code size="md">&lt;Icon&gt;</Code> defaults to 24 — pass
+            <Code size="md">size</Code> only to step up to a header or feature icon.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-px overflow-hidden rounded-card bg-mist text-ink">
+          {
+            [
+              { size: 24, tier: "Base", where: "buttons · controls · lists · inline · copy", code: "(default)" },
+              { size: 40, tier: "Headers", where: "section & category headers · stat icons", code: "size={40}" },
+              { size: 48, tier: "Large feature", where: "hero & highlight feature icons", code: "size={48}" },
+            ].map((s) => (
+              <div class="flex min-w-[200px] flex-1 flex-col items-center justify-between gap-5 bg-paper p-8 text-center">
+                <div class="flex h-12 items-center">
+                  <Icon name="smart_toy" size={s.size} />
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span class="text-[14px] text-ink">
+                    {s.size}px · {s.tier}
+                  </span>
+                  <span class="text-[12px] text-muted">{s.where}</span>
+                  <span class="font-label text-[11px] text-muted/70">{s.code}</span>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Logo -->
+      <section class="flex flex-col gap-6">
+        <Heading as="h2" level="h3" className="text-paper">Logo</Heading>
+        <div class="flex flex-wrap items-center gap-10">
+          <div class="flex items-center rounded-card bg-accent px-6 py-4">
+            <Logo className="h-7" accentClassName="fill-ink" />
+          </div>
+          <div class="rounded-card bg-paper px-6 py-4">
+            <Logo className="h-7" />
+          </div>
+          <div class="rounded-card border border-white/15 px-6 py-4">
+            <Logo className="h-7" markClassName="fill-paper" />
+          </div>
+        </div>
+      </section>
+
+      <!-- NavBar -->
+      <section class="flex flex-col gap-6">
+        <Heading as="h2" level="h3" className="text-paper">Navigation</Heading>
+        <NavBar links={navLinks} socials={socials} />
+      </section>
+
+      <!-- Model marquee -->
+      <section class="flex flex-col gap-6">
+        <Heading as="h2" level="h3" className="text-paper">Model marquee</Heading>
+        <div class="rounded-card bg-ink py-6 text-paper ring-1 ring-white/10">
+          <ModelMarquee client:visible />
+        </div>
+      </section>
+
+      <!-- Accordion -->
+      <section class="flex flex-col gap-6">
+        <Heading as="h2" level="h3" className="text-paper">Accordion (FAQ)</Heading>
+        <Accordion client:visible items={faqs} />
+      </section>
+
+    </div>
+
+    <!-- Footer — same max-width as the rest of the showcase / the navbar (max-w-5xl). -->
+    <section class="mx-auto mt-20 flex w-full max-w-5xl flex-col gap-6">
+      <Heading as="h2" level="h3" className="text-paper">Footer</Heading>
+      <Footer links={footerLinks} />
+    </section>
+  </main>
+</Layout>
+
+<script>
+  // Click a color swatch to copy its hex to the clipboard, with brief feedback.
+  document.querySelectorAll<HTMLButtonElement>(".swatch").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const hex = btn.dataset.hex;
+      const label = btn.querySelector<HTMLElement>(".swatch-hex");
+      if (!hex || !label) return;
+      try {
+        await navigator.clipboard.writeText(hex);
+        const original = label.textContent;
+        label.textContent = "Copied ✓";
+        label.classList.add("text-accent");
+        label.classList.remove("text-white/40");
+        window.setTimeout(() => {
+          label.textContent = original;
+          label.classList.remove("text-accent");
+          label.classList.add("text-white/40");
+        }, 1100);
+      } catch {
+        // Clipboard unavailable (e.g. insecure context) — no-op.
+      }
+    });
+  });
+</script>
